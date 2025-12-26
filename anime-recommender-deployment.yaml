@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: anime-recommender
+  labels:
+    app: anime-recommender
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: anime-recommender
+  template:
+    metadata:
+      labels:
+        app: anime-recommender
+    spec:
+      containers:
+        - name: anime-recommender
+          image: anime-recommender:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8501
+          env:
+            - name: STREAMLIT_SERVER_HEADLESS
+              value: "true"
+            - name: STREAMLIT_SERVER_PORT
+              value: "8501"
+            - name: STREAMLIT_SERVER_ENABLECORS
+              value: "false"
+          envFrom:
+            - secretRef:
+                name: anime-recommender-secret
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: anime-recommender-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: anime-recommender
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8501

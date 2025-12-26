@@ -1,0 +1,11 @@
+langchain==0.1.14
+langchain-community
+langchain-groq
+langchain-huggingface
+sentence-transformers
+chromadb
+streamlit
+pandas
+python-dotenv
+torch==2.3.1
+
